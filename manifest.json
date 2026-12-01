@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Back to do",
+  "version": "0.1.2",
+  "description": "在離開分頁前寫下「剛剛在做什麼、下一步是什麼」，回到該分頁時於頁面頂端提醒。",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Back to do — 檢查與設定快捷鍵",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "exclude_matches": [
+        "*://chrome.google.com/webstore/*",
+        "*://chromewebstore.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-note": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S"
+      },
+      "description": "開啟或收起目前分頁的 Back to do 便簽"
+    },
+    "clear-note": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H"
+      },
+      "description": "清空並關閉目前分頁的 Back to do 便簽"
+    }
+  }
+}

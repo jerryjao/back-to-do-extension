@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>Back to do 快捷鍵</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 12px;
+      width: 330px;
+      background: #fdf8e8;
+      color: #5c430d;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .card {
+      background: #fffdf5;
+      border: 1px solid #f9e2af;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #fdf8e8;
+      border-bottom: 1px solid #f9e2af;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f9e2af;
+      border: 1px solid #d4a63a;
+      flex: none;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .subtitle {
+      margin-left: auto;
+      font-size: 11px;
+      opacity: 0.72;
+    }
+    .list {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row-info {
+      min-width: 0;
+    }
+    .row-label {
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .row-sub {
+      font-size: 11px;
+      opacity: 0.7;
+    }
+    .kbd {
+      flex: none;
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #e5c675;
+      background: #fdf8e8;
+      color: #5c430d;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .kbd.missing {
+      border-color: #f5b5b5;
+      background: #fff1f1;
+      color: #b42318;
+    }
+    .status-banner {
+      margin: 0 12px 10px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      display: none;
+    }
+    .status-banner.ok {
+      display: block;
+      background: #effaf3;
+      border: 1px solid #b7e4c7;
+      color: #1b6b3a;
+    }
+    .status-banner.warn {
+      display: block;
+      background: #fff4ed;
+      border: 1px solid #f7c59f;
+      color: #9a3412;
+    }
+    .footer {
+      padding: 0 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .btn {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d4a63a;
+      border-radius: 7px;
+      background: #f9e2af;
+      color: #4a3407;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #f4d48c;
+    }
+    .btn:active {
+      background: #ecc46b;
+    }
+    .hint {
+      font-size: 11px;
+      opacity: 0.68;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="dot"></span>
+      <span class="title">Back to do</span>
+      <span class="subtitle">快捷鍵狀態</span>
+    </div>
+
+    <div class="list" id="command-list">
+      <div class="row">
+        <div class="row-info">
+          <div class="row-label">讀取中…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-banner" id="status-banner"></div>
+
+    <div class="footer">
+      <button type="button" class="btn" id="open-shortcuts-btn">
+        前往設定快捷鍵
+      </button>
+      <div class="hint">開啟 chrome://extensions/shortcuts 檢查或修改</div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
